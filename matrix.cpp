@@ -1,3 +1,15 @@
+/* matrix.cpp
+*
+* This program compares the execution times of reading and writing a 
+* large character matrix in row-major and column-major order.
+*
+* Each operation is performed 10 times, and its average
+* execution time is calculated using clock_gettime().
+*
+* The experiment examines how memory access patterns
+* affect performance.
+*/
+
 #include <iostream>
 #include <iomanip>
 #include <time.h>
@@ -8,12 +20,18 @@ using namespace std;
 const int ROWS = 20480;
 const int COLS = 4096;
 
-// Stored read results so the compiler doesn't throw them out
+// Stores the result of read operations.
+// Volatile makes assignments to this variable observable which helps
+// prevent the compiler from eliminating the reads.
 volatile unsigned long long readResult = 0;
 
-// Global matrix: each row occupies exactly 4096 bytes
+// Global matrix occupies 80 MB of memory
+// Each row contains 4096 characters (one 4096 byte page)
+// Global storage is used because the matrix is too big for the typical stack
+// memory limits.
 char matrix[ROWS][COLS];
 
+// Write a character to every element in row-major order.
 void writeRow() {
     // Write to each element in row-major order
     for (int row = 0; row < ROWS; row++) {
@@ -23,6 +41,7 @@ void writeRow() {
     }
 }
 
+// Writes a character to every element in column-major order.
 void writeCol() {
     // Write to each element in column-major order
     for (int col = 0; col < COLS; col++) {
@@ -32,6 +51,7 @@ void writeCol() {
     }
 }
 
+// Reads all elements row-by-row and returns their sum.
 unsigned long long readRow() {
     // Read every element in row-major order.
     unsigned long long total = 0;
@@ -44,8 +64,9 @@ unsigned long long readRow() {
     return total;
 }
 
+// Reads all elements column-by-column and returns their sum.
 unsigned long long readCol() {
-    // Read every element in column-major roder.
+    // Read every element in column-major order.
     unsigned long long total = 0;
 
     for (int col = 0; col < COLS; col++) {
@@ -77,7 +98,7 @@ int main()
 
     timespec start, end;
 
-    cout << "Matrix size: " << sizeof(matrix) / (1024 * 1024) << " MB" << endl;
+    cout << "Matrix size: " << sizeof(matrix) / (1024 * 1024) << " MiB" << endl;
 
     // Initialize the matrix and touch its memory pages
     // before beginning the measured experiments.

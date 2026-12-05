@@ -1,0 +1,30 @@
+Matrix size: 80 MB
+Run 1 of 10 completed.
+Run 2 of 10 completed.
+Run 3 of 10 completed.
+Run 4 of 10 completed.
+Run 5 of 10 completed.
+Run 6 of 10 completed.
+Run 7 of 10 completed.
+Run 8 of 10 completed.
+Run 9 of 10 completed.
+Run 10 of 10 completed.
+
+Individual Results (seconds)
+Run	Write Row	Write Col	Read Row	Read Col
+1	0.220053	2.439071	0.192625	0.774341
+2	0.212691	1.757660	0.192815	0.770713
+3	0.213574	1.704856	0.192227	0.782376
+4	0.215514	1.871874	0.191805	0.774744
+5	0.212418	2.165374	0.193737	0.772481
+6	0.214070	1.831784	0.192237	0.775110
+7	0.216421	1.748208	0.193914	0.774599
+8	0.212775	1.659473	0.191985	0.801342
+9	0.212883	1.887833	0.192109	0.760165
+10	0.212043	1.793058	0.192061	0.774335
+
+Average Execution Times (seconds)
+Write Row: 0.214244
+Write Col: 1.885919
+Read Row: 0.192552
+Read Col: 0.776021
